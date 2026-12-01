@@ -14,7 +14,7 @@ s = open(src, encoding='utf8').read()
 import subprocess
 ESB='/tmp/claude-0/-home-claude/16ce2008-663e-5a03-8c35-c560387555d3/scratchpad/esb/node_modules/.bin/esbuild'
 i=s.rindex('<script>'); j=s.rindex('</script>')
-js=subprocess.run([ESB,'--loader=js','--target=safari12'],input=s[i+8:j].encode(),capture_output=True,check=True).stdout.decode()
+js=subprocess.run([ESB,'--loader=js','--target=safari12','--supported:destructuring=true'],input=s[i+8:j].encode(),capture_output=True,check=True).stdout.decode()
 s=s[:i+8]+js+s[j:]
 
 # 1. abcjs inline
